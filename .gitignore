@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+
+# Test/transfer dosyaları (büyük binary'ler)
+test_files/large_test.bin
+test_files/sample.bin
+received_files/
+
+# Log dosyaları (üretilmiş, repo'ya gerek yok)
+logs/
+
+# Analiz çıktıları
+results/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
