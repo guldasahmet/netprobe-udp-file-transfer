@@ -1,4 +1,17 @@
-# NetProbe: UDP Tabanlı Güvenilir Dosya Aktarımı, Trafik İzleme ve Ağ Performans Analiz Platformu
+# NetProbe • UDP üzerinden dosya aktarımı
+
+Paket kaybı, zaman aşımı ve paket boyutu aktarım süresini nasıl etkiliyor? NetProbe, her paket için alıcıdan onay bekleyen bir istemci ve sunucuyla bunu denemeyi sağlar. Deney olayları CSV dosyalarına kaydedilir.
+
+<p align="center">
+  <img src="docs/assets/cover.jpg" width="780" alt="Birbirine bağlı iki cihaz arasında paket kaybı ve yeniden iletim">
+  <br><sub>Temsili kapak görseli yapay zekâ ile üretildi.</sub>
+</p>
+
+## Yerel doğrulama
+
+Python 3 ile proje kökünde `python -m unittest discover -s tests -v` çalıştırın. Ağ bağlantısı açmadan istemci ve sunucunun veri paketlerini, onayları ve eksik başlıkları nasıl işlediğini kontrol eder.
+
+[Deney betiği](run_experiments.py) · [Analiz](analyze.py) · [Rapor taslağı](docs/rapor_taslagi.md)
 
 > **Grup No:** 46  
 > **Proje Üyesi:** Ahmet Güldaş  
@@ -47,13 +60,14 @@ Hazır aktarım kütüphanesi kullanılmamış; sadece Python standart `socket` 
 ## Proje Yapısı
 
 ```
-Grup46_NetProbe/
+netprobe-udp-file-transfer/
 ├── client.py           # UDP istemci – dosya gönderici
 ├── server.py           # UDP sunucu – dosya alıcı
 ├── analyze.py          # Metrik hesaplama ve grafik modülü
 ├── run_experiments.py  # Deney senaryoları otomatik çalıştırıcı
 ├── requirements.txt    # Bağımlılıklar
 ├── README.md           # Bu dosya
+├── tests/              # Paket uyumluluk testleri
 ├── docs/rapor_taslagi.md    # Teknik rapor taslağı
 ├── test_files/         # Gönderilecek test dosyaları
 ├── received_files/     # Sunucunun kaydettiği dosyalar
@@ -74,7 +88,8 @@ Grup46_NetProbe/
 
 ```bash
 # 1. Proje klasörüne girin
-cd Grup46_NetProbe
+git clone https://github.com/guldasahmet/netprobe-udp-file-transfer.git
+cd netprobe-udp-file-transfer
 
 # 2. Sanal ortam oluşturun (önerilen)
 python -m venv .venv
@@ -88,14 +103,7 @@ source .venv/bin/activate
 # 3. Bağımlılıkları yükleyin
 pip install -r requirements.txt
 
-# 4. Test dosyası oluşturun (opsiyonel)
-python -c "
-import os
-os.makedirs('test_files', exist_ok=True)
-with open('test_files/test.txt', 'w') as f:
-    f.write('Merhaba NetProbe!\n' * 500)
-print('Test dosyası oluşturuldu.')
-"
+# test_files/test.txt depoda hazır gelir.
 ```
 
 ---
