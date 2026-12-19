@@ -54,7 +54,7 @@ Grup46_NetProbe/
 ├── run_experiments.py  # Deney senaryoları otomatik çalıştırıcı
 ├── requirements.txt    # Bağımlılıklar
 ├── README.md           # Bu dosya
-├── rapor_taslagi.md    # Teknik rapor taslağı
+├── docs/rapor_taslagi.md    # Teknik rapor taslağı
 ├── test_files/         # Gönderilecek test dosyaları
 ├── received_files/     # Sunucunun kaydettiği dosyalar
 ├── logs/               # CSV trafik logları
